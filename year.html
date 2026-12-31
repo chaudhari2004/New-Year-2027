@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Goodbye 2026 | Welcome 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #ffd778;
+    --purple: #a855f7;
+    --white: #ffffff;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% 40%, #29205a 0%, #10102c 45%, #050511 100%);
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #7138d4;
+    filter: blur(180px);
+    opacity: .22;
+    top: 15%;
+    left: 30%;
+    pointer-events: none;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.8); }
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.screen {
+    width: 100%;
+    max-width: 850px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* TOP LABEL */
+
+.top-label {
+    display: inline-block;
+    border: 1px solid #ffffff30;
+    background: #ffffff0c;
+    padding: 10px 22px;
+    border-radius: 50px;
+    letter-spacing: 4px;
+    font-size: 11px;
+    color: #e4d7ff;
+    backdrop-filter: blur(15px);
+    margin-bottom: 35px;
+}
+
+/* YEAR */
+
+.year {
+    font-size: clamp(100px, 21vw, 190px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -8px;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 5%,
+        #ffe7a0 35%,
+        #d69a36 75%,
+        #fff1bb 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 35px #ffce6b55);
+}
+
+.year-2026 {
+    animation: yearFloat 3s ease-in-out infinite;
+}
+
+@keyframes yearFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+/* MESSAGE */
+
+.description {
+    max-width: 600px;
+    margin: 28px auto;
+    color: #c7c2dc;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+.heading {
+    font-size: clamp(32px, 7vw, 65px);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.gold-text {
+    color: var(--gold);
+    text-shadow: 0 0 25px #ffbb4466;
+}
+
+/* BUTTON */
+
+.main-btn {
+    margin-top: 20px;
+    padding: 17px 35px;
+    border: 1px solid #ffffff45;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        110deg,
+        #a855f7,
+        #6542dc,
+        #9b5de5
+    );
+
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    box-shadow: 0 0 30px #984dff55;
+
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 45px #a855f7aa;
+}
+
+/* FADE ANIMATION */
+
+.fade-in {
+    animation: fadeIn 1.5s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* OLD YEAR EXIT */
+
+.exit-year {
+    animation: yearExit 1.8s cubic-bezier(.5,0,.8,.2) forwards;
+}
+
+@keyframes yearExit {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+
+    50% {
+        opacity: .8;
+        transform: translateY(-180px) scale(.8);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-900px) scale(.2);
+        filter: blur(15px);
+    }
+}
+
+/* WELCOME YEAR */
+
+.year-2027 {
+    animation: newYear 2s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes newYear {
+    0% {
+        opacity: 0;
+        transform: translateY(200px) scale(.3);
+        filter: blur(20px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1.08);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* FIREWORKS */
+
+.firework {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 3;
+
+    box-shadow:
+        0 -65px #ffd166,
+        45px -45px #ff75a0,
+        65px 0 #ffd166,
+        45px 45px #a78bfa,
+        0 65px #ffd166,
+        -45px 45px #ff75a0,
+        -65px 0 #ffd166,
+        -45px -45px #a78bfa;
+
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        opacity: 1;
+        transform: scale(.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 10;
+    pointer-events: none;
+
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+.footer {
+    position: fixed;
+    bottom: 22px;
+    width: 100%;
+    text-align: center;
+    color: #85809e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .year {
+        letter-spacing: -4px;
+    }
+
+    .description {
+        font-size: 14px;
+        padding: 0 10px;
+    }
+
+    .top-label {
+        letter-spacing: 2px;
+        font-size: 9px;
+    }
+
+    .main-btn {
+        padding: 15px 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<div class="stars" id="stars"></div>
+
+<main class="container">
+
+    <!-- SCREEN 1: 2026 -->
+
+    <section class="screen" id="screen2026">
+
+        <div class="top-label">
+            ✦ ONE LAST MOMENT OF 2026 ✦
+        </div>
+
+        <h1 class="year year-2026" id="oldYear">
+            2026
+        </h1>
+
+        <h2 class="heading">
+            Every Ending Has A <span class="gold-text">New Beginning.</span>
+        </h2>
+
+        <p class="description">
+            A year full of memories, challenges, lessons,
+            smiles and unforgettable moments.
+            <br>
+            Let's say goodbye to the past and welcome
+            a beautiful new beginning.
+        </p>
+
+        <button class="main-btn" id="startBtn">
+            ✨ START THE CELEBRATION
+        </button>
+
+    </section>
+
+
+    <!-- SCREEN 2: GOODBYE 2026 -->
+
+    <section class="screen hidden" id="screenGoodbye">
+
+        <div class="top-label">
+            ✦ THANK YOU FOR EVERYTHING ✦
+        </div>
+
+        <h1 class="heading gold-text">
+            GOODBYE 2026 ❤️
+        </h1>
+
+        <p class="description">
+            Thank you for every beautiful memory.
+            <br>
+            Thank you for every lesson that made us stronger.
+            <br>
+            Thank you for the people, moments and experiences.
+            <br><br>
+
+            Some moments were beautiful.
+            Some were difficult.
+            But every moment made us who we are today.
+            <br><br>
+
+            <strong>We don't lose memories, we carry them forward.</strong>
+        </p>
+
+        <div class="gold-text" style="font-size:18px">
+            ✨ Forever in our memories ✨
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 3: WELCOME 2027 -->
+
+    <section class="screen hidden" id="screenWelcome">
+
+        <div class="top-label">
+            ✦ A BRAND NEW CHAPTER BEGINS ✦
+        </div>
+
+        <h1 class="year year-2027">
+            2027
+        </h1>
+
+        <h2 class="heading gold-text">
+            WELCOME 2027! 🎉
+        </h2>
+
+        <p class="description">
+            New year. New dreams. New opportunities.
+            <br>
+            New reasons to smile and new chances to shine.
+            <br><br>
+
+            May this year bring you endless happiness,
+            success, peace, love and unforgettable memories.
+            <br><br>
+
+            Never stop dreaming.
+            Never stop believing.
+            Never stop growing.
+            <br><br>
+
+            <strong class="gold-text">
+                Make 2027 your most beautiful chapter yet!
+            </strong>
+
+            <br><br>
+            ❤️ Wishing you a magical year ahead! ❤️
+        </p>
+
+        <button class="main-btn" id="restartBtn">
+            🎆 CELEBRATE AGAIN
+        </button>
+
+    </section>
+
+</main>
+
+<div class="footer">
+    MADE WITH ❤️ FOR A BEAUTIFUL NEW BEGINNING
+</div>
+
+
+<script>
+
+// 1. CREATE ANIMATED STARS
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 140; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    star.style.animationDuration =
+        (1 + Math.random() * 3) + "s";
+
+    starsContainer.appendChild(star);
+}
+
+
+// 2. FIREWORKS EFFECT
+
+function launchFireworks() {
+
+    const colors = [
+        "#ffd166",
+        "#ff75a0",
+        "#a78bfa",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < 18; i++) {
+
+        setTimeout(() => {
+
+            const firework = document.createElement("div");
+
+            firework.className = "firework";
+
+            firework.style.left =
+                (10 + Math.random() * 80) + "%";
+
+            firework.style.top =
+                (10 + Math.random() * 65) + "%";
+
+            firework.style.boxShadow = `
+                0 -65px ${colors[i % 4]},
+                45px -45px ${colors[(i+1) % 4]},
+                65px 0 ${colors[(i+2) % 4]},
+                45px 45px ${colors[(i+3) % 4]},
+                0 65px ${colors[i % 4]},
+                -45px 45px ${colors[(i+1) % 4]},
+                -65px 0 ${colors[(i+2) % 4]},
+                -45px -45px ${colors[(i+3) % 4]}
+            `;
+
+            document.body.appendChild(firework);
+
+            setTimeout(() => {
+                firework.remove();
+            }, 1600);
+
+        }, i * 150);
+    }
+}
+
+
+// 3. CONFETTI EFFECT
+
+function createConfetti() {
+
+    const colors = [
+        "#ffd166",
+        "#ff75a0",
+        "#a78bfa",
+        "#ffffff",
+        "#00e5ff",
+        "#ff8c42"
+    ];
+
+    for (let i = 0; i < 180; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left =
+            Math.random() * 100 + "%";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.width =
+            (5 + Math.random() * 7) + "px";
+
+        piece.style.height =
+            (8 + Math.random() * 10) + "px";
+
+        piece.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 8000);
+    }
+}
+
+
+// 4. START CELEBRATION
+
+const startBtn = document.getElementById("startBtn");
+
+startBtn.addEventListener("click", () => {
+
+    const oldYear = document.getElementById("oldYear");
+
+    const screen2026 = document.getElementById("screen2026");
+
+    const screenGoodbye =
+        document.getElementById("screenGoodbye");
+
+    const screenWelcome =
+        document.getElementById("screenWelcome");
+
+    // Prevent multiple clicks
+    startBtn.disabled = true;
+
+    // Animate 2026 upward
+    oldYear.classList.remove("year-2026");
+    oldYear.classList.add("exit-year");
+
+    // Show Goodbye message
+    setTimeout(() => {
+
+        screen2026.classList.add("hidden");
+
+        screenGoodbye.classList.remove("hidden");
+        screenGoodbye.classList.add("fade-in");
+
+    }, 1700);
+
+
+    // Show Welcome 2027
+    setTimeout(() => {
+
+        screenGoodbye.classList.add("hidden");
+
+        screenWelcome.classList.remove("hidden");
+        screenWelcome.classList.add("fade-in");
+
+        // Celebration effects
+        launchFireworks();
+        createConfetti();
+
+        // Additional fireworks
+        setTimeout(launchFireworks, 2000);
+        setTimeout(launchFireworks, 4000);
+
+    }, 5200);
+
+});
+
+
+// 5. RESTART CELEBRATION
+
+document.getElementById("restartBtn")
+.addEventListener("click", () => {
+
+    location.reload();
+
+});
+
+</script>
+
+</body>
+</html>
